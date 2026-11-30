@@ -14,7 +14,7 @@
 # prefers compose.yml (the development stack) when two default-named files exist.
 services:
   postgres:
-    image: postgres:16.15-alpine@sha256:aa6cb33cf4c19c765cefcf48d96176258800870a9a1e930ad126200f9d825139
+    image: postgres:16.16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
     container_name: infradeck-postgres
     restart: unless-stopped
     # The image's entrypoint prepares the data folder as root (owner and 0700 mode), then runs PostgreSQL as the
@@ -210,7 +210,7 @@ services:
   # apps can't register collectors. Publish its VPN listener on your VPN address only: Docker's
   # published ports bypass ufw and similar firewalls, so never bind it to 0.0.0.0 and rely on those.
   collector-gate:
-    image: nginx:1.31.8-alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
+    image: nginx:1.31.10-alpine@sha256:7fc0fb4af7bf006aeb31aea88069976060f8f0a0a86b667126742cc17f4e31ae
     container_name: infradeck-collector-gate
     restart: unless-stopped
     networks: [front, collector]
