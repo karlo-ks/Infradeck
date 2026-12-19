@@ -9,8 +9,8 @@ import { landingPath } from '../prefs.js'
 
 export const MIN_PASSWORD_LENGTH = 16
 const MAX_PASSWORD_BYTES = 72
-const DOCS_URL = 'https://github.com/karloks2005/Infradeck#readme'
-const REPOSITORY_URL = 'https://github.com/karloks2005/Infradeck'
+const DOCS_URL = 'https://github.com/karlo-ks/Infradeck#readme'
+const REPOSITORY_URL = 'https://github.com/karlo-ks/Infradeck'
 const SETUP_TOKEN_COMMAND = 'docker compose logs backend | grep "setup token"'
 
 // What the backend lets a visitor know before signing in. ``enabled`` is null while loading; the backend decides

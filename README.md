@@ -11,9 +11,9 @@
   <a href="LICENSE"><img alt="License: AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-blue"></a>
   <img alt="Self-hosted" src="https://img.shields.io/badge/self--hosted-Docker%20Compose-2496ED">
   <!-- After the first GitHub release, add:
-  <a href="https://github.com/karloks2005/infradeck/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/karloks2005/infradeck"></a>
+  <a href="https://github.com/karlo-ks/infradeck/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/karlo-ks/infradeck"></a>
   CI badge (replace ci.yml with the real workflow file name):
-  <a href="https://github.com/karloks2005/infradeck/actions"><img alt="CI" src="https://github.com/karloks2005/infradeck/actions/workflows/ci.yml/badge.svg"></a>
+  <a href="https://github.com/karlo-ks/infradeck/actions"><img alt="CI" src="https://github.com/karlo-ks/infradeck/actions/workflows/ci.yml/badge.svg"></a>
   -->
 </p>
 
@@ -53,7 +53,7 @@ One machine runs the dashboard. Every other machine runs a small collector that 
 Try it on one machine with Docker Compose:
 
 ```bash
-git clone https://github.com/karloks2005/infradeck.git
+git clone https://github.com/karlo-ks/infradeck.git
 cd infradeck
 cp example.env .env
 # Compose refuses to start without these two passwords; this fills them with random values.

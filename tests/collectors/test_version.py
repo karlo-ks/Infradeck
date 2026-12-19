@@ -45,6 +45,6 @@ def test_the_server_stack_runs_the_published_images_of_this_version():
     ours = {name: service["image"] for name, service in services.items() if service["image"].startswith("ghcr.io/")}
     assert set(ours) == {"backend", "agent-worker", "collector", "docker-proxy", "system-helper", "port-owners", "frontend"}
     for name, image in ours.items():
-        assert re.fullmatch(rf"ghcr\.io/karloks2005/infradeck/[a-z-]+:{re.escape(version)}", image), (name, image)
+        assert re.fullmatch(rf"ghcr\.io/karlo-ks/infradeck/[a-z-]+:{re.escape(version)}", image), (name, image)
         assert "build" not in services[name], name
     assert set(built) == set(ours) and all("build" in service for service in built.values())

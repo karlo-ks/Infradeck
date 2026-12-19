@@ -16,7 +16,7 @@ import AgentProvider from './AgentProvider.jsx'
 import ConfirmDialog from './ConfirmDialog.jsx'
 import { Field, Notice, Outcome, Row, Section, SettingsLayout, ShownOnce, Soon, Switch, ago, keptFor, useAction, useLoaded, usePhone } from '../ui.jsx'
 
-const REPOSITORY = 'https://github.com/karloks2005/Infradeck'
+const REPOSITORY = 'https://github.com/karlo-ks/Infradeck'
 const STATE_DOT = { critical: 'dot-signal', warn: 'dot-warn', ok: 'dot-ok', offline: '' }
 const SEVERITY = { CRITICAL: ['Critical', 'chip-signal'], WARNING: ['Warning', 'chip-warn'], INFO: ['Info', ''] }
 const THRESHOLD_LABELS = {
@@ -517,7 +517,7 @@ function About({ settings, system, onSaved }) {
   return (
     <div className="card divide-y divide-line">
       <Row title={`Infradeck ${system.version}`} detail="Open source, AGPL-3.0 licensed. Infradeck doesn't call home, so it can't tell you about new versions; the changelog can."><a className="btn btn-sm" href={`${REPOSITORY}/releases`} target="_blank" rel="noreferrer">Changelog</a><a className="btn btn-sm" href={`${REPOSITORY}#readme`} target="_blank" rel="noreferrer">How to update</a></Row>
-      <Row title="Source" detail="github.com/karloks2005/Infradeck"><a className="btn btn-sm" href={REPOSITORY} target="_blank" rel="noreferrer">Open</a></Row>
+      <Row title="Source" detail="github.com/karlo-ks/Infradeck"><a className="btn btn-sm" href={REPOSITORY} target="_blank" rel="noreferrer">Open</a></Row>
       <form className="flex flex-wrap items-end gap-3 px-[18px] py-3.5" onSubmit={(event) => { event.preventDefault(); run(async () => { const saved = await put({ instance_name: name }); setName(saved.instance_name || ''); onSaved(saved); refreshOverview() }, 'Saved.') }}>
         <Field label="Name of this install" hint="Shown in the sidebar and on the sign-in page, where anyone who can reach it can read it. Leave empty for the default." className="min-w-0 flex-1 basis-72"><input className="field h-9" maxLength={60} value={name} onChange={(event) => setName(event.target.value)} /></Field>
         <button type="submit" className="btn btn-primary h-9" disabled={state.busy || name === (settings.instance_name || '')}>Save name</button>

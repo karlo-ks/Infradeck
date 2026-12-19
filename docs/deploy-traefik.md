@@ -37,7 +37,7 @@ All commands below run on the server, in the `infradeck` folder from step 1.
 Replace `<version>` with the release you want, for example `1.0.0` (see the repository's **Releases** page):
 
 ```bash
-git clone https://github.com/karloks2005/Infradeck.git infradeck
+git clone https://github.com/karlo-ks/Infradeck.git infradeck
 cd infradeck
 git checkout v<version>
 cp example.env .env
