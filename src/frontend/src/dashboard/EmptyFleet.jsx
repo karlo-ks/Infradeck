@@ -6,7 +6,7 @@ import { FLEET_COLUMNS, FleetHeader } from './FleetRack.jsx'
 import { SectionHeading } from './NeedsAttention.jsx'
 import { installCommands } from './logic.js'
 
-const DOCS_URL = 'https://github.com/karloks2005/Infradeck#readme'
+const DOCS_URL = 'https://github.com/karlo-ks/Infradeck#readme'
 
 function useCopy() {
   const [copied, setCopied] = useState(false)

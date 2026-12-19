@@ -4,6 +4,24 @@ All notable changes to Infradeck are listed here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and versions follow
 [Semantic Versioning](https://semver.org/).
 
+## [1.0.1] - 2026-12-19
+
+### Fixed
+
+- **`docker compose pull` was denied** for every Infradeck image. The GitHub account was renamed from `karloks2005`
+  to `karlo-ks`, and GHCR doesn't redirect image names; `docker-compose.server.yml` now uses the new one (#266).
+  The 1.0.0 tag still has the old name, so install or upgrade to 1.0.1 instead.
+
+### Changed
+
+- Updated the base images and the Python and frontend dependencies.
+
+### Upgrading from 1.0.0
+
+Run `git fetch --tags && git checkout v1.0.1`. If `COLLECTOR_IMAGE` and `DOCKER_PROXY_IMAGE` are set in `.env`,
+replace both with the 1.0.1 lines from the release notes; the old name no longer works for new machines. Then run
+`docker compose pull && docker compose up -d`. Collectors that already run keep working.
+
 ## [1.0.0] - 2026-11-12
 
 The first public release. Earlier 0.x versions were private pre-releases.
@@ -78,4 +96,5 @@ that may need your attention:
   are. To keep building on the server, add `deploy/build.yml` to `COMPOSE_FILE`. Afterwards `docker image prune`
   removes the old local `infradeck-*` images.
 
-[1.0.0]: https://github.com/karloks2005/infradeck/releases/tag/v1.0.0
+[1.0.1]: https://github.com/karlo-ks/infradeck/releases/tag/v1.0.1
+[1.0.0]: https://github.com/karlo-ks/infradeck/releases/tag/v1.0.0

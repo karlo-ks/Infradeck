@@ -27,7 +27,7 @@ Clone the repository and check out the release you want to run. The compose file
 version, and the nginx settings it mounts come from the same checkout, so the two always match:
 
 ```bash
-git clone https://github.com/karloks2005/infradeck.git
+git clone https://github.com/karlo-ks/infradeck.git
 cd infradeck
 git checkout v<version>
 ```
@@ -225,13 +225,18 @@ workflow's identity on GitHub. With [cosign](https://docs.sigstore.dev/cosign/sy
 installed, check an image before you run it:
 
 ```bash
-cosign verify ghcr.io/karloks2005/infradeck/backend:<version> \
-  --certificate-identity "https://github.com/karloks2005/Infradeck/.github/workflows/images.yml@refs/tags/v<version>" \
+cosign verify ghcr.io/karlo-ks/infradeck/backend:<version> \
+  --certificate-identity "https://github.com/karlo-ks/Infradeck/.github/workflows/images.yml@refs/tags/v<version>" \
   --certificate-oidc-issuer https://token.actions.githubusercontent.com
 ```
 
 It prints the verified signature as JSON, and fails if the image wasn't signed by that workflow for that tag.
 Repeat it for `frontend`, `collector`, `docker-proxy` and `system-helper`.
+
+The 1.0.0 images were signed before the GitHub account was renamed from `karloks2005` to `karlo-ks`, and a
+signature keeps the name it was made with. For 1.0.0 only, use
+`https://github.com/karloks2005/Infradeck/.github/workflows/images.yml@refs/tags/v1.0.0` as the
+`--certificate-identity`; the image address is the one above.
 
 ### Building from source
 
