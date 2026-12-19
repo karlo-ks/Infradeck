@@ -210,7 +210,7 @@ services:
   # apps can't register collectors. Publish its VPN listener on your VPN address only: Docker's
   # published ports bypass ufw and similar firewalls, so never bind it to 0.0.0.0 and rely on those.
   collector-gate:
-    image: nginx:1.31.8-alpine@sha256:713fc2ebfd92e8217db451477182ee91944b123d2b1ee9fd5a8c6e91ca6c3a11
+    image: nginx:1.31.11-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
     container_name: infradeck-collector-gate
     restart: unless-stopped
     networks: [front, collector]
