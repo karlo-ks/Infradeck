@@ -1,6 +1,6 @@
 # Optional system helper: reads the kernel log and wtmp, publishes a sanitized summary.
 # Standard library only. Run it with only CAP_SYSLOG, no network and a read-only filesystem.
-FROM python:3.12.16-alpine@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89
+FROM python:3.12.16-alpine@sha256:3ed2b2d6f92e4b4fce1ae0ea0e6759f05799626387ec288962e947565ab7d3dc
 
 WORKDIR /app
 COPY src/collector/system_helper.py ./system_helper.py
